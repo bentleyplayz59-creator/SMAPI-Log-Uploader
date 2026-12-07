@@ -19,7 +19,9 @@ jobs:
           set -o pipefail
           dotnet build src/SMAPI-Log-Uploader/SMAPI-Log-Uploader.csproj --configuration Release 2>&1 | tee build.log
           build_status=$?
-          grep -E 'error ' build.log | while IFS= read -r line; do echo "::error::$line"; done
+          if [ "$build_status" -ne 0 ]; then
+            while IFS= read -r line; do echo "::error::$line"; done < build.log
+          fi
           test "$build_status" -eq 0
       - name: Validate release ZIP structure
         run: python3 scripts/validate_package.py
