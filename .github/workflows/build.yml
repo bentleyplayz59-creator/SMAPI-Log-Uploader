@@ -53,14 +53,16 @@ jobs:
       - name: Validate ZIP structure
         run: python3 scripts/validate_package.py
 
-      - name: Upload verified mod ZIP
+      - name: Publish direct installable ZIP
         if: success() && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: softprops/action-gh-release@v2
         with:
-          name: SMAPI-Log-Uploader-${{ github.sha }}
-          path: _releases/SMAPI-Log-Uploader.zip
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: build-${{ github.run_number }}
+          name: SMAPI Log Uploader build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          generate_release_notes: true
+          files: _releases/SMAPI-Log-Uploader.zip
 
       - name: Preserve build log
         if: always()
