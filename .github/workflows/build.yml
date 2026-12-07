@@ -1,0 +1,28 @@
+name: Build and validate
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Add SMAPI build environment
+        uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
+      - name: Build mod
+        run: dotnet build src/SMAPI-Log-Uploader/SMAPI-Log-Uploader.csproj --configuration Release
+      - name: Validate release ZIP structure
+        run: python3 scripts/validate_package.py
+      - name: Upload verified mod ZIP
+        if: success() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMAPI-Log-Uploader-${{ github.sha }}
+          path: _releases/*.zip
+          if-no-files-found: error
+          retention-days: 14
