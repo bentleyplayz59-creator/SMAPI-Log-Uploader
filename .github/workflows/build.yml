@@ -1,43 +1,72 @@
 name: Build and validate
+
 on:
   push:
     branches: [ main ]
   pull_request:
+    branches: [ main ]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Add SMAPI build environment
-        uses: Pathoschild/SMAPI-ModBuildWorkflow/add-build-environment@v1
-      - name: Build mod with captured diagnostics
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Fetch SMAPI reference assemblies
+        uses: actions/checkout@v4
+        with:
+          repository: StardewModders/mod-reference-assemblies
+          ref: main
+          path: __mod_ref_assemblies
+          fetch-depth: 1
+
+      - name: Install reference assemblies
+        run: |
+          mkdir -p "$HOME/.steam/steam/steamapps/common"
+          cp -a __mod_ref_assemblies "$HOME/.steam/steam/steamapps/common/Stardew Valley"
+
+      - name: Restore project
+        run: dotnet restore src/SMAPI-Log-Uploader/SMAPI-Log-Uploader.csproj
+
+      - name: Build mod
         run: |
           set -o pipefail
-          dotnet build src/SMAPI-Log-Uploader/SMAPI-Log-Uploader.csproj --configuration Release 2>&1 | tee build.log
-          build_status=$?
-          if [ "$build_status" -ne 0 ]; then
-            while IFS= read -r line; do echo "::error::$line"; done < build.log
-          fi
-          test "$build_status" -eq 0
-      - name: Validate release ZIP structure
+          dotnet build src/SMAPI-Log-Uploader/SMAPI-Log-Uploader.csproj --configuration Release --no-restore --verbosity minimal 2>&1 | tee build.log
+
+      - name: Package installable mod
+        run: |
+          mkdir -p package/SMAPI-Log-Uploader _releases
+          cp src/SMAPI-Log-Uploader/manifest.json package/SMAPI-Log-Uploader/manifest.json
+          cp src/SMAPI-Log-Uploader/bin/Release/net6.0/SMAPI-Log-Uploader.dll package/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll
+          (cd package && zip -r ../_releases/SMAPI-Log-Uploader.zip SMAPI-Log-Uploader)
+
+      - name: Validate ZIP structure
         run: python3 scripts/validate_package.py
+
       - name: Upload verified mod ZIP
         if: success() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: SMAPI-Log-Uploader-${{ github.sha }}
-          path: _releases/*.zip
+          path: _releases/SMAPI-Log-Uploader.zip
           if-no-files-found: error
           retention-days: 14
-      - name: Preserve build diagnostics
-        if: failure()
+
+      - name: Preserve build log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-diagnostics-${{ github.run_id }}
+          name: build-log-${{ github.run_id }}
           path: build.log
           if-no-files-found: ignore
           retention-days: 3
