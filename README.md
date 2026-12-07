@@ -4,21 +4,21 @@ Adds an **Upload SMAPI Log** button to the vanilla Options menu. Uploads happen 
 
 ## Configure the destination
 
-The mod creates `config.json` on first launch. Edit it while the game is closed, then restart the game:
+The installable ZIP includes a starter `config.json`. After installing the mod and launching the game once, close the game and edit the config in the mod's folder, then restart:
 
 ```json
 {
-  "GitHubToken": "YOUR_TOKEN_HERE",
+  "GitHubToken": "",
   "RepositoryOwner": "",
-  "RepositoryName": "your-log-repository",
+  "RepositoryName": "",
   "Branch": "main",
   "RedactSensitivePaths": true
 }
 ```
 
-- **GitHubToken:** a fine-grained token with Contents read/write permission for the destination repository. Keep it private; never commit or share the config file.
+- **GitHubToken:** a fine-grained token with Contents read/write permission for the destination repository. Add it locally; keep it private and never commit or share the config file.
 - **RepositoryOwner:** optional. Leave it blank to use the GitHub account associated with the configured token. The mod resolves that account through GitHub's authenticated-user API. If supplied, this overrides the token account.
-- **RepositoryName:** required; the destination repository name.
+- **RepositoryName:** required; enter the destination repository name.
 - **Branch:** destination branch; defaults to `main` when blank.
 - **RedactSensitivePaths:** redacts common device/user paths and common GitHub token formats before upload.
 
@@ -28,4 +28,4 @@ Each upload creates a new file under `SMAPI-logs/` with a UTC timestamp and rand
 
 ## Build
 
-GitHub Actions restores the SMAPI reference assemblies, builds the .NET 6 mod, creates a ZIP with exactly one top-level `SMAPI-Log-Uploader/` folder, and validates the archive before publishing the artifact.
+GitHub Actions restores the SMAPI reference assemblies, builds the .NET 6 mod, creates a ZIP with exactly one top-level `SMAPI-Log-Uploader/` folder containing the manifest, DLL, and starter config, and validates the archive before publishing the direct installable ZIP release asset.
