@@ -1,0 +1,8 @@
+**/config.json
+**/config.user.json
+**/bin/
+**/obj/
+_releases/
+_artifact/
+*.user
+*.suo
