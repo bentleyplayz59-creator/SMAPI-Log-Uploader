@@ -48,9 +48,18 @@ jobs:
           mkdir -p package/SMAPI-Log-Uploader _releases
           cp src/SMAPI-Log-Uploader/manifest.json package/SMAPI-Log-Uploader/manifest.json
           cp src/SMAPI-Log-Uploader/bin/Release/net6.0/SMAPI-Log-Uploader.dll package/SMAPI-Log-Uploader/SMAPI-Log-Uploader.dll
+          cat > package/SMAPI-Log-Uploader/config.json <<'JSON'
+          {
+            "GitHubToken": "",
+            "RepositoryOwner": "",
+            "RepositoryName": "",
+            "Branch": "main",
+            "RedactSensitivePaths": true
+          }
+          JSON
           (cd package && zip -r ../_releases/SMAPI-Log-Uploader.zip SMAPI-Log-Uploader)
 
-      - name: Validate ZIP structure
+      - name: Validate ZIP structure and config
         run: python3 scripts/validate_package.py
 
       - name: Publish direct installable ZIP
