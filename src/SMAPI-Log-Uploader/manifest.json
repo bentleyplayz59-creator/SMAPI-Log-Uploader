@@ -1,1 +1,9 @@
-{"Name":"SMAPI Log Uploader","Author":"Bentley Playz","Version":"%ProjectVersion%","Description":"Manually upload the latest SMAPI log to a configurable GitHub repository from the in-game Options menu.","UniqueID":"BentleyPlayz.SMAPI-Log-Uploader","EntryDll":"SMAPI-Log-Uploader.dll","MinimumApiVersion":"4.0.0"}
+{
+  "Name": "SMAPI Log Uploader",
+  "Author": "Bentley Playz",
+  "Version": "1.0.0",
+  "Description": "Manually upload the latest SMAPI log to a configurable GitHub repository from the in-game Options menu.",
+  "UniqueID": "BentleyPlayz.SMAPI-Log-Uploader",
+  "EntryDll": "SMAPI-Log-Uploader.dll",
+  "MinimumApiVersion": "4.0.0"
+}
