@@ -1,5 +1,18 @@
 # SMAPI Log Uploader
 
+<p align="center">
+  <img src="https://img.shields.io/badge/BentleyPlayz-Creator-8B5CF6?style=for-the-badge" alt="BentleyPlayz Creator" />
+  <img src="https://img.shields.io/badge/Stardew%20Valley-1.6-2EA44F?style=for-the-badge" alt="Stardew Valley 1.6" />
+  <img src="https://img.shields.io/badge/SMAPI-4.x-2563EB?style=for-the-badge" alt="SMAPI 4.x" />
+  <img src="https://img.shields.io/github/actions/workflow/status/bentleyplayz59-creator/SMAPI-Log-Uploader/build.yml?branch=main&style=for-the-badge&label=build" alt="Build status" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/bentleyplayz59-creator/SMAPI-Log-Uploader/releases"><img src="https://img.shields.io/badge/DOWNLOAD-GitHub%20Releases-7C3AED?style=for-the-badge&logo=github" alt="Download releases" /></a>
+  &nbsp; <a href="https://discord.gg/g88sJZpdq9">Discord Support</a>
+</p>
+
+
 Adds an **Upload SMAPI Log** button to the vanilla Options menu. Uploads happen only when the player presses that button; there are no automatic uploads.
 
 ## Configure the destination
@@ -29,3 +42,7 @@ Each upload creates a new file under `SMAPI-logs/` with a UTC timestamp and rand
 ## Build
 
 GitHub Actions restores the SMAPI reference assemblies, builds the .NET 6 mod, creates a ZIP with exactly one top-level `SMAPI-Log-Uploader/` folder containing the manifest, DLL, and starter config, and validates the archive before publishing the direct installable ZIP release asset.
+
+## Support
+
+For setup help, join the [BentleyPlayz Discord Support Server](https://discord.gg/g88sJZpdq9). Never post your GitHub token or an unredacted log publicly.
