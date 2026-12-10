@@ -15,6 +15,14 @@
 
 Adds an **Upload SMAPI Log** button to the vanilla Options menu. Uploads happen only when the player presses that button; there are no automatic uploads.
 
+## Download and install
+
+1. Open the [GitHub Releases page](https://github.com/bentleyplayz59-creator/SMAPI-Log-Uploader/releases).
+2. Download `SMAPI-Log-Uploader.zip`.
+3. Extract it so the `SMAPI-Log-Uploader/` folder is directly inside your SMAPI `Mods/` folder.
+4. Launch the game through SMAPI and close it after the first launch so the config file is created.
+5. Configure your private GitHub destination as described below.
+
 ## Configure the destination
 
 The installable ZIP includes a starter `config.json`. After installing the mod and launching the game once, close the game and edit the config in the mod's folder, then restart:
