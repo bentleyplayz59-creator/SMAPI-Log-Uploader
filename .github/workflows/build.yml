@@ -3,6 +3,7 @@ name: Build and validate
 on:
   push:
     branches: [ main ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -63,7 +64,7 @@ jobs:
         run: python3 scripts/validate_package.py
 
       - name: Publish direct installable ZIP
-        if: success() && github.event_name != 'pull_request'
+        if: success() && github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
@@ -81,3 +82,14 @@ jobs:
           path: build.log
           if-no-files-found: ignore
           retention-days: 3
+
+      - name: Publish versioned GitHub Release
+        if: success() && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: SMAPI Log Uploader ${{ github.ref_name }}
+          body: |
+            Installable SMAPI mod release. Configure your GitHub destination locally after installation; never share your token.
+          files: _releases/SMAPI-Log-Uploader.zip
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
