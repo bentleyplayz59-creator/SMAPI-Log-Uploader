@@ -63,6 +63,13 @@ jobs:
       - name: Validate ZIP structure and config
         run: python3 scripts/validate_package.py
 
+      - name: Upload installable mod ZIP as a GitHub Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMAPI-Log-Uploader
+          path: _releases/SMAPI-Log-Uploader.zip
+          if-no-files-found: error
+
       - name: Publish direct installable ZIP
         if: success() && github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
